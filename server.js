@@ -1,6 +1,7 @@
 'use strict';
 const express=require('express'), path=require('path'), fs=require('fs'), crypto=require('crypto'), bcrypt=require('bcryptjs'), helmet=require('helmet'), session=require('express-session'), SQLiteStore=require('connect-sqlite3')(session), Database=require('better-sqlite3'), {rateLimit}=require('express-rate-limit');
 const app=express(), PORT=process.env.PORT||3000, DATA=process.env.DATA_DIR||path.join(__dirname,'data');
+app.set('trust proxy', 1);
 fs.mkdirSync(DATA,{recursive:true});
 const db=new Database(path.join(DATA,'onnightt.sqlite')); db.pragma('journal_mode = WAL'); db.pragma('foreign_keys = ON');
 db.exec(`CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY,full_name TEXT NOT NULL,username TEXT UNIQUE NOT NULL,phone TEXT NOT NULL,password_hash TEXT NOT NULL,role TEXT NOT NULL DEFAULT 'member',status TEXT NOT NULL DEFAULT 'active',balance INTEGER NOT NULL DEFAULT 0,vip TEXT NOT NULL DEFAULT 'Thành viên',created_at TEXT DEFAULT CURRENT_TIMESTAMP);
